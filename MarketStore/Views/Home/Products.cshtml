@@ -1,0 +1,103 @@
+﻿@model IEnumerable<MarketStore.Models.ProCategory>
+@{  
+    var getlist = ViewBag.Funds as IEnumerable<MarketStore.Models.Category>;
+}
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900" rel="stylesheet">
+
+<!-- Custom stlylesheet -->
+<link type="text/css" rel="stylesheet" href="~/errorAssets/css/style.css" />
+<main id="main">
+    <section class="details-card">
+        <div class="container-fluid">
+            <div class="row">
+               
+                <label class="col-4" >Product Category</label>
+                <label class="col-4" >Price</label>
+                <label class="col-4" >Search Text</label>
+            </div>
+            <div class="row">
+                <form action="Fillter" method="post">
+                     <div class="col-md-4 form-group" style="display:inline;">
+                    <select name="categoryId"  class="col-4">
+                      
+                        <option value="null">Select Category</option>
+                        @foreach (var item in getlist)
+                        {
+                            <option value=@item.CategoryId>@item.Name</option>
+                        }
+                    </select>
+                       </div>
+                     <div class="col-md-3 form-group" style="display:inline;">
+                          <input class="col-3" type="number" step="0.01" name="price" value="" style="margin:5px; border-radius:5px;" />
+                     </div>
+                     <div class="col-md-3 form-group" style="display:inline;">
+                          <input  class="col-3" type="text" name="name" value="" style="margin:5px; border-radius:5px;" />
+                     </div>
+                     <div class="col-md-1 form-group" style="display:inline;">
+                           <input  class="col-1 btn btn-outline-success" type="submit" name="name" value="Search" style="margin:5px; border-radius:5px;" />
+                     </div>
+                   
+                   
+                  
+                </form>
+            </div>
+        </div>
+        <div class="container">
+
+            @if (Model.Count() > 0)
+            {
+              
+                <div class="row">
+                    @foreach (var x in Model)
+                    {
+                        <div class="col-md-4" style="margin-top:25px;">
+                            <div class="card-content">
+                                <div class="card-img">
+                                    <img src="~/Uploads/@x.product.Image" alt="">
+                                    <span><h4>@x.category.Name</h4></span>
+
+                                </div>
+                                <div class="card-desc">
+                                    <h3>@x.product.Title</h3>
+                                    <p>
+                                        @x.product.Description
+                                    </p>
+                                    <br />
+                                    <div class="row">
+                                        <a href="#" class="col-4 offset-2 ">  </a>
+                                        <span><h4>Price :  @x.product.Price $</h4></span>
+                                    </div>
+                                    <br />
+                                    <div class="row">
+                                       
+                                      <a asp-action="Login" class="btn-card col-12 text-center">Add To Cart</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+
+            }
+            else
+            {
+                <div id="notfound">
+                    <div class="notfound">
+                        <div class="notfound-404">
+
+                        </div>
+                        <h2>Oops ! Theres No Available Tickites  - Data Not Found</h2>
+
+                      @*  <a asp-action="Coupons">Get All Coupons</a>*@
+                    </div>
+                </div>
+            }
+
+        </div>
+    </section>
+    <!-- details card section starts from here -->
+</main>

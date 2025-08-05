@@ -1,0 +1,49 @@
+﻿@model IEnumerable<MarketStore.Models.OrderDetails>;
+@{
+    Layout = "_LayoutUserDashbord";
+
+}
+<div class="page-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Order Number
+                </th>
+                <th>
+                    Total Price
+                </th>
+                <th>
+                    Sailing Date
+                </th>
+                <th>
+                   Details
+                </th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>
+                    @item.Order.OrderCode
+                </td>
+                <td>
+                    @item.Order.TotalPrice
+                </td>
+                <td>
+                    @item.Order.SaleDate
+                </td>
+                <td>
+                      <a asp-action="MyOrderDetails" asp-route-cartId="@item.Order.CartId" class="btn  btn-outline-warning text-center">Details</a>
+                </td>
+
+
+            </tr>
+                
+            }
+        </tbody>
+    </table>
+</div>

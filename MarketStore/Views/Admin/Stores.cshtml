@@ -1,0 +1,65 @@
+﻿@model IEnumerable<MarketStore.Models.StoreInfo>;
+@{
+    Layout = "_LayoutAdmin";
+    var getlistType = ViewBag.List as IEnumerable<MarketStore.Models.Category>;
+}
+<div class="loader"></div>
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Stores</h4>
+                    </div>
+                                         <div class="col-sm-12">
+                        <h2 style="display:inline-block;">Store <b>Management</b></h2>
+                        <button type="button" class="btn btn-primary" 
+                                      style="float:right;">
+                                    <a asp-action="InsertStore" style="color:white; text-decoration:none;"  >Add new Store</a>
+                                  
+                                  </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-md">
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th colspan="2">Action</th>
+                                   
+                                </tr>
+                                @foreach (var store in Model)
+                                {
+                                    <tr>
+                                        <td>@store.Store.StoreId</td>
+                                        <td>@store.Store.Name</td>
+
+                                        <td>
+                                            <div class="badge badge-success">Active</div>
+                                        </td>
+                                        <td colspan="2">
+                                          
+
+                                             <a asp-action="StoreProducts" asp-route-id="@store.Store.StoreId" class="btn btn-primary">Get Products</a>
+
+                                             <a asp-action="DeleteStore" asp-route-id="@store.Store.StoreId" class="btn btn-danger">Delete</a>
+                                        </td>
+
+
+                                    </tr>
+                                }
+
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+

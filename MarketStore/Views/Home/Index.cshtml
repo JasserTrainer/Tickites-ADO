@@ -1,0 +1,160 @@
+﻿
+@{
+    var customer = ViewBag.Customers;
+    var copon = ViewBag.Coupon;
+    var type = ViewBag.Categorty;
+    var empl = ViewBag.Employee;
+}
+    <!-- ======= Hero Section ======= -->
+    <section id="hero" class="d-flex justify-content-center align-items-center">
+        <div class="container position-relative" data-aos="zoom-in" data-aos-delay="100">
+            <h1>Take an idea Today,<br> Buy  Tomorrow</h1>
+            <h2>Get the best discounts and offers with UTick</h2>
+            <a asp-action="Registration"  class="btn-get-started">Get Started Now</a>
+        </div>
+    </section><!-- End Hero -->
+
+    <main id="main">
+
+        <!-- ======= About Section ======= -->
+        <section id="about" class="about">
+            <div class="container" data-aos="fade-up">
+
+                <div class="row">
+                    <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="100">
+                        <img src="assets/img/about.jpg" class="img-fluid" alt="">
+                    </div>
+                    <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1 content">
+                        <h3>Now with us, you will get a set of features, an enjoyable experience for the most wonderful shopping</h3>
+                        <h6>We offer you</h6>
+                        <ul>
+                            <li><i class="bi bi-check-circle">Multiple options</i></li>
+                            <li><i class="bi bi-check-circle">Daily follow up</i></li>
+                            <li><i class="bi bi-check-circle">Ease and safety of use</i></li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </section><!-- End About Section -->
+        <!-- ======= Counts Section ======= -->
+        <section id="counts" class="counts section-bg">
+            <div class="container">
+
+                <div class="row counters">
+
+                    <div class="col-lg-4 col-6 text-center">
+                        <span data-purecounter-start="0" data-purecounter-end="@customer" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Happy User</p>
+                    </div>
+
+                    <div class="col-lg-4 col-6 text-center">
+                        <span data-purecounter-start="0" data-purecounter-end="@copon" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Products</p>
+                    </div>
+
+                    <div class="col-lg-4 col-6 text-center">
+                        <span data-purecounter-start="0" data-purecounter-end="@type" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Category</p>
+                    </div>
+
+                   @* <div class="col-lg-3 col-6 text-center">
+                        <span data-purecounter-start="0" data-purecounter-end="@empl" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>Employee's</p>
+                    </div>*@
+
+                </div>
+
+            </div>
+        </section><!-- End Counts Section -->
+        <!-- ======= Why Us Section ======= -->
+        <section id="why-us" class="why-us">
+            <div class="container" data-aos="fade-up">
+
+                <div class="row">
+                    <div class="col-lg-4 d-flex align-items-stretch">
+                        <div class="content">
+                            <h3>Why Choose UTick?</h3>
+                            <p>
+                                UTick offers a wide range of options related to shopping UTick by providing a group of sections and providing the ability to buy and sell shopping coupons to make users have a better shopping experience
+                            </p>
+                            <div class="text-center">
+                                <a href="about.html" class="more-btn">Learn More <i class="bx bx-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="icon-boxes d-flex flex-column justify-content-center">
+                            <div class="row">
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box mt-4 mt-xl-0">
+                                        <i class="bx bx-receipt"></i>
+                                        <h4>Reports</h4>
+                                        <p>Provide instant reports on the status of coupons and update their status</p>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box mt-4 mt-xl-0">
+                                        <i class="bx bx-cube-alt"></i>
+                                        <h4>Flexibility</h4>
+                                        <p>Multiple options and flexibility in the methods of search, sale, purchase and payment</p>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 d-flex align-items-stretch">
+                                    <div class="icon-box mt-4 mt-xl-0">
+                                        <i class="bx bx-images"></i>
+                                        <h4>Clarity</h4>
+                                        <p>Accurate information is constantly verified, updated and followed up</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- End .content-->
+                    </div>
+                </div>
+
+            </div>
+        </section><!-- End Why Us Section -->
+        <!-- ======= Features Section ======= -->
+        <section id="features" class="features">
+            <div class="container" data-aos="fade-up">
+
+                   <div class="row" data-aos="zoom-in" data-aos-delay="100">
+                   
+
+                    <div class="col-lg-3 col-md-4 mt-4">
+                        <div class="icon-box">
+                          @*  <i class="ri-price-tag-2-line" style="color: #4233ff;"></i>*@
+                           <i class="ri-spy-fill" style="color: #4233ff;"></i>
+                            <h3><a asp-action="FillterCategory" asp-route-id="3">Cienema</a></h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 mt-4">
+                        <div class="icon-box">
+                            @*<i class="ri-plane-line" style="color: #b2904f;"></i>*@
+                             <i class="ri-store-line" style="color: #ffbb2c;"></i>
+                            <h3><a asp-action="FillterCategory" asp-route-id="1">Party</a></h3>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 mt-4">
+                        <div class="icon-box">
+                            <i class="ri-door-lock-box-line" style="color: #b20969;"></i>
+                            <h3><a asp-action="FillterCategory" asp-route-id="2">Hotels</a></h3>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 mt-4">
+                        <div class="icon-box">
+                            <i class="ri-search-2-line" style="color: #e361ff;"></i>
+                            <h3><a asp-action="FillterCategory" asp-route-id="4">Others</a></h3>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section><!-- End Features Section -->
+        <!-- ======= Popular Courses Section ======= -->
+    </main><!-- End #main -->
+
+  

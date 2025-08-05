@@ -1,0 +1,28 @@
+﻿@model IEnumerable<MarketStore.Models.Category>
+@{
+      Layout = "_LayoutAdmin";
+}
+    <form asp-action="InsertStore" method="post" enctype="multipart/form-data">
+                   <div class="form-group">
+                      <label>Store Name</label>
+                      <input type="text" name="name" class="form-control">
+                    </div>
+
+                     <div class="form-group">
+                      <label>Store Image</label>
+                      <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                      <label>Category</label>
+                      <select class="form-control select2" name=categoryId>
+                    @foreach(var item in Model ){
+                        <option value="@item.CategoryId">@item.Name</option>
+                        }
+                      </select>
+                    </div>
+                    <br />
+                     <div class="form-group">
+                     <button type="submit" class="btn btn-primary">Save Changes</button>
+                     </div>
+                 </form>

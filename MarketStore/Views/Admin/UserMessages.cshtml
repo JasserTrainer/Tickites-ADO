@@ -1,0 +1,50 @@
+﻿@model IEnumerable<MarketStore.Models.UserTestimonials>
+@{
+    Layout = "_LayoutAdmin";
+}
+<div class="loader"></div>
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Users Messages</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-md">
+                                <tr>
+                                    <th>Id</th>
+                                    <th>User Name</th>
+                                    <th>Message Text</th>
+                                 
+                                    <th colspan="2"></th>
+
+                                   
+                                </tr>
+                                @foreach (var mass in Model)
+                                {
+                                <tr>
+                                    <td>@mass.review.TestimonialsId</td>
+                                    <td>@mass.customers.Name</td>
+                                    <td>@mass.review.Comment</td>
+                                  
+                                    <td colspan="2">
+                                        <a asp-action="AcceptTesitominals" asp-route-id="@mass.review.TestimonialsId" class="btn btn-success">Accept</a>
+                                         <a asp-action="RejectTesitominals" asp-route-id="@mass.review.TestimonialsId" class="btn btn-danger">Reject</a>
+                                    </td>
+                                </tr>
+                                }
+                            </table>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+

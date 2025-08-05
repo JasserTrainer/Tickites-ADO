@@ -1,0 +1,86 @@
+﻿
+@{
+    Layout = "_LayoutAuth";
+}
+
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col">
+                <div class="card card-registration my-4">
+                    <div class="row g-0">
+                        <div class="col-xl-6 d-none d-xl-block">
+                            <img src="~/userassets/login.jpg"
+                                 alt="Sample photo"
+                                 class="img-fluid"
+                                 style="border-top-left-radius: .25rem; border-bottom-left-radius: .25rem;" />
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="card-body p-md-5 text-black">
+                                <h3 class="mb-5 text-uppercase"> Registration form</h3>
+                                <form action="Registration" method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <div class="col-md-12 mb-4">
+                                            <div class="form-outline mb-4">
+                                                <input type="text" name="Name" pattern="[a-zA-Z'-'\s]*" class="form-control form-control-lg" required/>
+                                                <label class="form-label" name="Name">Name</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-outline mb-4">
+                                        <input type="email" name="Email" class="form-control form-control-lg" required />
+                                        <label class="form-label" name="Email">Email</label>
+                                    </div>
+
+
+
+
+
+                                    <div class="form-outline mb-4">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <select name="code" class="form-control form-control-lg">
+                                                    <option value="962">Jordan</option>
+                                                    <option value="971">UAE</option>
+                                                    <option value="965">Qatar</option>
+                                                   
+                                                </select>
+                                                  <label class="form-label" name="Email">Country Code</label>
+                                            </div>
+
+                                            <div class="col-8">
+                                                <input type="text" name="PhoneNumber" maxlength="9" class="form-control form-control-lg" />
+                                                 <label class="form-label" pattern="[7]{1}[7-9]{1}[0-9]{7}" name="Phone" >Phone</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-outline mb-4">
+                                        <input type="number" name="Age" class="form-control form-control-lg" />
+                                        <label class="form-label" name="Age">Age</label>
+                                    </div>
+                                    <div class="form-outline mb-4">
+                                        <input type="password" name="Password" id="Password" min="8"  pattern="[A-Za-z0-9]{4,}" placeholder="Enter At Least 6 Characters" class="form-control form-control-lg" />
+                                        <label class="form-label" for="Password">Password</label>
+                                    </div>
+
+
+                                    <div class="form-outline mb-4">
+                                        <input type="file" accept="images/*" name="Image" class="form-control form-control-lg" />
+                                        <label class="form-label">Profile Image</label>
+                                    </div>
+
+
+
+
+                                    <div class="d-flex justify-content-end pt-3">
+                                        <input type="reset" value="Reset all " class="btn btn-outline-danger btn-lg">
+                                        <input type="submit" value="Submit" class="btn btn-outline-success btn-lg ms-2">
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+

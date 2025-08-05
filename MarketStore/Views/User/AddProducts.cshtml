@@ -1,0 +1,71 @@
+﻿@model List<MarketStore.Models.Category>;
+@{
+    Layout = "_LayoutUserDashbord";
+}
+<h1>Pay New Tickites</h1>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="AddTickites" method="post">
+           
+            <div class="form-group">
+                <label for="title" class="control-label">Title</label>
+                <input name="title" id="" type="text" class="form-control" />
+
+            </div>
+              <div class="form-group">
+                <label for="dsc" class="control-label">Description</label>
+                <input name="dsc" id="" type="text" class="form-control" />
+
+            </div>
+              <div class="form-group">
+                <label for="userText" class="control-label">Quantity</label>
+                <input name="quan" id="" type="text" class="form-control" />
+
+            </div>
+              <div class="form-group">
+                <label for="userText" class="control-label">Price</label>
+                <input name="price" id="" type="text" class="form-control" />
+
+            </div>
+            
+              <div class="form-group">
+                <label for="userText" class="control-label">Provided Company</label>
+                <input name="provider" id="" type="text" class="form-control" />
+
+            </div>
+
+            
+                    <div class="form-group">
+                      <label>Category</label>
+                      <select class="form-control select2" name=categoryId>
+                    @foreach(var item in Model ){
+                        <option value="@item.CategoryId">@item.Name</option>
+                        }
+                      </select>
+                    </div>
+                        
+              <div class="form-group">
+                <label for="userText" class="control-label">Max Count For Each Pay</label>
+                <input name="maxCount" id="" type="number" class="form-control" />
+
+            </div>
+
+
+                          <div class="form-group">
+                <label for="userText" class="control-label">Expire Date</label>
+                <input name="expire" id="" type="date" min="2022-06-16" class="form-control" />
+
+            </div>
+            <br />
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
